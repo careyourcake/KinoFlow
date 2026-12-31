@@ -7,7 +7,7 @@
 <meta name="description" content="A quadruped navigating among pedestrians on stairs, slopes, grass and narrow paths. Real-world demonstrations, onboard perception replay and simulation.">
 <meta name="referrer" content="no-referrer">
 <link rel="preload" href="media/intro8.jpg" as="image" fetchpriority="high">
-<link rel="stylesheet" href="style.css?v=7">
+<link rel="stylesheet" href="style.css?v=9">
 <script defer src="player.js?v=7"></script>
 </head>
 <body id="top">
@@ -23,7 +23,7 @@
 </button>
 </div>
 <p>Anonymous Authors</p>
-<nav aria-label="Video sections"><a href="#field">Real world</a><a href="#perception">Perception</a><a href="#simulation">Simulation</a></nav>
+<nav aria-label="Video sections"><a href="#field">Real world</a><a href="#mechanism">Mechanism</a><a href="#perception">Perception</a><a href="#simulation">Simulation</a></nav>
 </header>
 <main>
 <section id="field">
@@ -50,6 +50,27 @@
 <figure><video controls muted playsinline loop preload="none" aria-label="Riverside · Gap on the right" poster="media/west.jpg?v=4" src="media/west.mp4"></video><figcaption>Riverside · Gap on the right</figcaption></figure>
 <figure><video controls muted playsinline loop preload="none" aria-label="Grass and paving stones" poster="media/grass.jpg?v=3" src="media/grass.mp4"></video><figcaption>Grass and paving stones</figcaption></figure>
 </div>
+</section>
+<section id="mechanism">
+<h2>How execution risk guides flow matching</h2>
+<p>After passing a pedestrian, the robot faces a 22&nbsp;cm step. We pause one Isaac Lab trial at 5.80&nbsp;s and replay the same planning decision with the execution gradient on and off.</p>
+<div class="single movie">
+<video id="mechanismCut" controls muted playsinline preload="none" aria-label="Four flow updates for one decision at a raised crossing" poster="media/mechanism.jpg" src="media/mechanism.mp4"></video>
+<div class="chapters" aria-label="Planning decision chapters">
+<button data-time="0" data-outcome="The robot steps down to pass a pedestrian. Which motion can take it back up?"><time>0:00</time>Approach</button>
+<button data-time="5.8" data-outcome="Both runs start with the same 12 samples. All 12 initially exceed the hazard limit. Follow candidate 08 in teal."><time>0:05.8</time>Samples</button>
+<button data-time="10" data-outcome="At update four, candidate 08 drops below the limit of 1. Its score finishes at 0.92 with the execution gradient and 2.13 without it."><time>0:10</time>Updates</button>
+<button data-time="17" data-outcome="The predicted endpoints for candidate 08 differ by 11.5&nbsp;mm. With guidance, only 08 passes all checks. Without it, none pass and the planner falls back to candidate 10."><time>0:17</time>Selection</button>
+<button data-time="22" data-outcome="The original guided trial resumes. The robot executes the first 0.1 s of the selected sequence, then plans again."><time>0:22</time>Execution</button>
+</div></div>
+<p class="outcome" aria-live="polite">The robot steps down to pass a pedestrian. Which motion can take it back up?</p>
+<details>
+<summary>Replay details and candidate data</summary>
+<p>We held the observation, random samples, pedestrian guidance and final checks fixed. Only the execution gradient changed. The paths show 1.2 s of predicted horizontal body motion projected at the initial body height. Intermediate predictions use extrapolated commands.</p>
+<p>The graph divides the predicted hazard score by the planner’s threshold (0.006483376). A value below 1 passes the hazard check. The full selector also checks other constraints. These scores measure predicted feasibility. Only the guided trial continues in simulation.</p>
+<p>We selected this example from 13,455 decisions in 126 reference episodes. At 283 decisions, at least one initial sample exceeded the limit. The execution gradient changed the selected index in 44 of those 283 decisions and in 88 decisions overall.</p>
+<p><a href="media/decision.csv" download>Download the 12 candidates at all five stages (CSV)</a></p>
+</details>
 </section>
 <section id="perception">
 <h2>Onboard perception</h2>
