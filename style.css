@@ -45,3 +45,7 @@ section{padding:38px 0}.gallery{grid-template-columns:1fr;gap:24px}
 figcaption{font-size:16px}
 .switch button{font-size:13px;padding:9px 10px}
 }
+
+.note{font-size:15px;margin:14px auto 0;text-wrap:balance}
+.note span{color:#006f65;font-weight:650}
+.note span+span{color:#925605}
