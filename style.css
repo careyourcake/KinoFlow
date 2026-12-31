@@ -89,7 +89,7 @@ figcaption{font-size:16px}
 }
 
 #mechanism .outcome{font-weight:550;color:#163752;max-width:770px;min-height:3.2em}
-#mechanism .start{align-items:center;justify-content:center}
+#mechanism .start{align-items:flex-end;justify-content:flex-end}
 #mechanism .start svg{width:56px;height:56px}
 #mechanism details{margin:16px auto 0;max-width:740px}
 #mechanism summary{font-size:15px;font-weight:600;color:var(--blue);cursor:pointer}
@@ -97,7 +97,6 @@ figcaption{font-size:16px}
 @media(max-width:700px){
   #mechanism .start svg{width:34px;height:34px}
   #mechanism .outcome{min-height:5em}
-  #mechanism .start{justify-content:flex-start;padding-left:40%}
   nav{gap:4px;flex-wrap:wrap}
   nav a{padding:9px 7px;font-size:13px}
 }
