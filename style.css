@@ -104,10 +104,15 @@ figcaption{font-size:16px}
   #mechanism .chapters button{font-size:11px}
 }
 
-.opening .chapters{margin-top:9px;display:grid;grid-template-columns:1fr 2fr 2fr}
+.opening .chapters{margin-top:9px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
 .opening .chapters button{display:flex;flex-direction:row;justify-content:center;align-items:center;gap:9px;padding:10px 0}
 .opening .chapters time{font-size:.9em}
 @media(max-width:650px){
-  .opening .chapters{grid-template-columns:1fr 2fr 1.2fr}
   .opening .chapters button{flex-direction:column;gap:2px;padding:6px 0}
 }
+
+.cut-mode{display:flex;padding:4px;gap:4px;background:#edf3f6;border-radius:10px;max-width:380px;margin:0 auto 14px}
+.cut-mode button{flex:1;font-size:14px;line-height:34px;border-radius:7px;color:#37506b}
+.cut-mode button[aria-pressed=true]{background:var(--teal);color:white}
+#simulation [data-cut="highlights"] .focus{display:none}
+@media(max-width:365px){.opening .chapters button{font-size:11px}}

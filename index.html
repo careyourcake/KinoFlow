@@ -6,23 +6,25 @@
 <title>KinoFlow · Video demonstrations</title>
 <meta name="description" content="A quadruped navigating among pedestrians on stairs, slopes, grass and narrow paths. Real-world demonstrations, onboard perception replay and simulation.">
 <meta name="referrer" content="no-referrer">
-<link rel="preload" href="media/overview13.jpg" as="image" fetchpriority="high">
-<link rel="stylesheet" href="style.css?v=13">
-<script defer src="player.js?v=12"></script>
+<link rel="preload" href="media/overview14.jpg" as="image" fetchpriority="high">
+<link rel="stylesheet" href="style.css?v=14">
+<script defer src="player.js?v=14"></script>
 </head>
 <body id="top">
 <header>
 <h1><span>KinoFlow</span> — Guiding Flow Matching with Execution&nbsp;Risk for Legged Navigation Among Pedestrians</h1>
 <p class="authors">Anonymous Authors</p>
 <div class="opening movie">
-<video id="opening" aria-label="KinoFlow overview with four matched Isaac Lab comparisons and six field encounters" controls muted playsinline poster="media/overview13.jpg" preload="none">
-<source src="media/overview13-896.mp4" type="video/mp4" media="(max-width:700px)">
-<source src="media/overview13-1440.mp4" type="video/mp4">
+<video id="opening" aria-label="KinoFlow field trials on a riverside path, stairs, ramps and stepping stones" controls muted playsinline poster="media/overview14.jpg" preload="none">
+<source src="media/overview14-896.mp4" type="video/mp4" media="(max-width:700px)">
+<source src="media/overview14-1440.mp4" type="video/mp4">
 </video>
 <div class="chapters" role="group" aria-label="Overview chapters">
 <button type="button" data-time="0" aria-current="true"><time>0:00</time>Opening</button>
-<button type="button" data-time="4"><time>0:04</time>Simulation comparisons</button>
-<button type="button" data-time="30"><time>0:30</time>Field trials</button>
+<button type="button" data-time="4"><time>0:04</time>Riverside</button>
+<button type="button" data-time="13.8"><time>0:14</time>Stairs</button>
+<button type="button" data-time="19"><time>0:19</time>Ramps</button>
+<button type="button" data-time="28.8"><time>0:29</time>Grass</button>
 </div>
 </div>
 <nav aria-label="Video sections"><a href="#field">Real world</a><a href="#perception">Perception</a><a href="#simulation">Simulation</a><a href="#mechanism">Mechanism</a></nav>
@@ -63,21 +65,25 @@
 <section id="simulation">
 <h2>Simulation</h2>
 <p>Four selected trials, rendered in Isaac Lab. KinoFlow and each adapted baseline face the same terrain and pedestrian traffic. The camera follows each robot until it reaches the green goal zone or the trial ends in failure.</p>
-<div class="single movie" data-view="both">
+<div class="single movie" data-view="both" data-cut="paired">
+<div class="cut-mode" role="group" aria-label="Simulation playback">
+<button type="button" data-cut-mode="paired" aria-pressed="true">Paired trials · 1×</button>
+<button type="button" data-cut-mode="highlights" aria-pressed="false">Highlights · 2×</button>
+</div>
 <div class="focus" role="group" aria-label="Simulation view">
 <button type="button" data-focus="both" aria-pressed="true">Both</button>
 <button type="button" data-focus="left" aria-pressed="false">KinoFlow</button>
 <button type="button" data-focus="right" aria-pressed="false">Baseline</button>
 </div>
 <video id="simulationCut" controls muted playsinline preload="none" aria-label="Isaac Lab comparisons of four pedestrian encounters" poster="media/isaac.jpg" src="media/isaac.mp4"></video>
-<div class="chapters" aria-label="Paired trials">
+<div class="chapters" aria-label="Simulation chapters">
 <button data-time="0" data-outcome="KinoFlow passes on level ground. Feetend moves onto the side slope and rolls 57°, beyond the 55° limit."><time>0:00</time>Side slope<small>Feetend</small></button>
 <button data-time="12" data-outcome="KinoFlow takes a wider path across the landing. T-MPC++ passes the first pedestrian but collides with the second."><time>0:12</time>Stair landing<small>T-MPC++</small></button>
 <button data-time="24" data-outcome="KinoFlow steps down and climbs back onto the sidewalk. SO-SCOPE+DWA backs up and collides with a pedestrian."><time>0:24</time>Raised sidewalk<small>SO-SCOPE+DWA</small></button>
 <button data-time="35" data-outcome="KinoFlow collides with a pedestrian on the ramp. SO-SCOPE+DWA reaches the goal."><time>0:35</time>Ramp crossing<small>SO-SCOPE+DWA</small></button>
 </div></div>
 <p class="outcome" aria-live="polite">KinoFlow passes on level ground. Feetend moves onto the side slope and rolls 57°, beyond the 55° limit.</p>
-<p class="note">The robots replay recorded motion at 1× speed. Animated pedestrians follow the original tracks. Collision labels use the recorded 0.36 m distance threshold, independent of the character meshes.</p>
+<p class="note">The paired view replays recorded motion at 1×. Highlights show the baseline followed by KinoFlow at 2×. Animated pedestrians follow the original tracks. Collision labels use the recorded 0.36 m distance threshold, independent of the character meshes.</p>
 </section>
 <section id="mechanism">
 <h2>How execution risk guides flow matching</h2>
