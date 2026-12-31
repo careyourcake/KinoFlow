@@ -63,3 +63,13 @@ figcaption{font-size:16px}
 #simulation .chapters{grid-template-columns:repeat(2,1fr)}
 #simulation .start svg{width:34px;height:34px}
 }
+
+.focus{display:none}
+@media(max-width:700px){
+  .focus{display:flex;justify-content:center;gap:4px;background:#eff4f9;padding:4px;border-radius:10px;margin:0 auto 12px}
+  .focus button{flex:1;border-radius:7px;font-size:14px;line-height:32px;color:#37506b}
+  .focus button[aria-pressed=true]{background:#143660;color:white}
+  #simulation [data-view]:not([data-view=both]) video:not(:fullscreen){aspect-ratio:8/9;object-fit:cover;object-position:left center}
+  #simulation [data-view=right]:not([data-view=both]) video:not(:fullscreen){object-position:right center}
+  #simulation [data-view]:not([data-view=both]) .start{align-items:flex-start;justify-content:flex-end;padding-top:17%}
+}

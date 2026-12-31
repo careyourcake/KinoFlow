@@ -39,3 +39,11 @@ for (const video of players){
   playButton.onclick=()=>{video.controls=true;play(video)};
   video.addEventListener('play',()=>{video.controls=true;playButton.hidden=true;});
 }
+
+const focusButtons = document.querySelectorAll('#simulation [data-focus]');
+focusButtons.forEach(button => {
+  button.onclick = () => {
+    button.closest('.movie').dataset.view = button.dataset.focus;
+    focusButtons.forEach(choice => choice.setAttribute('aria-pressed', String(choice === button)));
+  };
+});
