@@ -6,8 +6,8 @@
 <title>KinoFlow · Video demonstrations</title>
 <meta name="description" content="A quadruped navigating among pedestrians on stairs, slopes, grass and narrow paths. Real-world demonstrations, onboard perception replay and simulation.">
 <meta name="referrer" content="no-referrer">
-<link rel="stylesheet" href="style.css">
-<script defer src="player.js"></script>
+<link rel="stylesheet" href="style.css?v=3">
+<script defer src="player.js?v=3"></script>
 </head>
 <body id="top">
 <header>
@@ -16,8 +16,8 @@
 <nav aria-label="Video sections"><a href="#field">Real world</a><a href="#perception">Perception</a><a href="#simulation">Simulation</a></nav>
 </header>
 <main>
-<div class="feature">
-<video aria-label="Five encounters at original speed with three annotated freeze frames" id="reel" poster="media/encounters.jpg" src="media/encounters.mp4" controls muted playsinline loop preload="metadata"></video>
+<div class="feature movie">
+<video aria-label="Five encounters at original speed with three annotated freeze frames" id="reel" poster="media/encounters.jpg?v=3" src="media/encounters.mp4" controls muted playsinline loop preload="metadata"></video>
 <div class="chapters" aria-label="Highlights chapters">
 <button data-time="0" aria-current="true"><time>0:00</time>Raised path</button>
 <button data-time="10.5"><time>0:10.5</time>Riverside</button>
@@ -31,33 +31,36 @@
 <h2>Real-world demonstrations</h2>
 <p>Seven individual recordings at original speed.</p>
 <div class="gallery portrait">
-<figure><video controls muted playsinline loop preload="none" aria-label="Indoor corridor" poster="media/hall.jpg" src="media/hall.mp4"></video><figcaption>Indoor corridor</figcaption></figure>
-<figure><video controls muted playsinline loop preload="none" aria-label="Stair ascent" poster="media/steps.jpg" src="media/steps.mp4"></video><figcaption>Stair ascent</figcaption></figure>
-<figure><video controls muted playsinline loop preload="none" aria-label="Uphill ramp" poster="media/up.jpg" src="media/up.mp4"></video><figcaption>Uphill ramp</figcaption></figure>
+<figure><video controls muted playsinline loop preload="none" aria-label="Indoor corridor" poster="media/hall.jpg?v=3" src="media/hall.mp4"></video><figcaption>Indoor corridor</figcaption></figure>
+<figure><video controls muted playsinline loop preload="none" aria-label="Stair ascent" poster="media/steps.jpg?v=3" src="media/steps.mp4"></video><figcaption>Stair ascent</figcaption></figure>
+<figure><video controls muted playsinline loop preload="none" aria-label="Uphill ramp" poster="media/up.jpg?v=3" src="media/up.mp4"></video><figcaption>Uphill ramp</figcaption></figure>
 </div>
 <div class="gallery wide">
-<figure><video controls muted playsinline loop preload="none" aria-label="Path edge · Side view" poster="media/east.jpg" src="media/east.mp4"></video><figcaption>Path edge · Right pass</figcaption></figure>
-<figure><video controls muted playsinline loop preload="none" aria-label="Riverside path · Rear view" poster="media/west.jpg" src="media/west.mp4"></video><figcaption>Path edge · Left pass</figcaption></figure>
-<figure><video controls muted playsinline loop preload="none" aria-label="Grass and paving stones" poster="media/grass.jpg" src="media/grass.mp4"></video><figcaption>Grass and paving stones</figcaption></figure>
-<figure><video controls muted playsinline loop preload="none" aria-label="Downhill ramp" poster="media/down.jpg" src="media/down.mp4"></video><figcaption>Downhill ramp</figcaption></figure>
+<figure><video controls muted playsinline loop preload="none" aria-label="Path edge · Side view" poster="media/east.jpg?v=3" src="media/east.mp4"></video><figcaption>Path edge · Side view</figcaption></figure>
+<figure><video controls muted playsinline loop preload="none" aria-label="Riverside path · Rear view" poster="media/west.jpg?v=3" src="media/west.mp4"></video><figcaption>Riverside path · Rear view</figcaption></figure>
+<figure><video controls muted playsinline loop preload="none" aria-label="Grass and paving stones" poster="media/grass.jpg?v=3" src="media/grass.mp4"></video><figcaption>Grass and paving stones</figcaption></figure>
+<figure><video controls muted playsinline loop preload="none" aria-label="Downhill ramp" poster="media/down.jpg?v=3" src="media/down.mp4"></video><figcaption>Downhill ramp</figcaption></figure>
 </div>
 </section>
 <section id="perception">
 <h2>Onboard perception</h2>
-<p>Replay of a separate onboard recording. The 11 × 11 grid shows estimated terrain height. The 16 rays show range estimates across the forward 100° field of view.</p>
-<div class="single">
-<figure><video controls muted playsinline loop preload="none" aria-label="Sensor log replay · 98 samples" poster="media/sensing.jpg" src="media/sensing.mp4"></video><figcaption>Sensor log replay · 98 samples</figcaption></figure>
-</div>
+<p>Three independent sensor recordings. Each view follows the same clock within a run. The distance trace stops when no pedestrian is detected.</p>
+<div class="single movie"><video id="sensors" controls muted playsinline loop preload="none" aria-label="Onboard perception" poster="media/sensors.jpg?v=3" src="media/sensors.mp4"></video>
+<div class="chapters" aria-label="Onboard perception chapters"><button data-time="0"><time>0:00</time>Run 01</button><button data-time="10"><time>0:10</time>Run 02</button><button data-time="20"><time>0:20</time>Run 03</button></div></div>
+<p class="note">The grid shows estimated terrain height. The scan spans 100° in front of the robot. The motion trace starts from the robot’s initial pose in each excerpt.</p>
 </section>
 <section id="simulation">
 <h2>Simulation</h2>
-<p>Seven simulated encounters in Isaac Lab. Orange capsules represent pedestrians.</p>
+<p>Seven encounters in Isaac Lab. The inset shows the full scene, with a green frame around the close-up. Orange capsules represent pedestrians.</p>
+<div class="single movie"><video id="simulationCut" controls muted playsinline loop preload="none" aria-label="Seven simulation excerpts" poster="media/simulation.jpg?v=3" src="media/simulation.mp4"></video>
+<div class="chapters" aria-label="Seven simulation excerpts chapters"><button data-time="0"><time>0:00</time>Sidewalk</button><button data-time="6"><time>0:06</time>Crossing</button><button data-time="12"><time>0:12</time>Ramp</button><button data-time="18"><time>0:18</time>Landing</button><button data-time="24"><time>0:24</time>Mixed</button><button data-time="30"><time>0:30</time>Left terrace</button><button data-time="36"><time>0:36</time>Right terrace</button></div></div>
+<details><summary>Watch the seven full simulations</summary>
 <div class="sim">
 <div class="switch" role="group" aria-label="Select a simulation"></div>
-<figure><video id="simPlayer" controls muted playsinline loop preload="none" aria-label="Raised sidewalk" poster="media/curb.jpg" src="media/curb.mp4"></video>
+<figure><video id="simPlayer" controls muted playsinline loop preload="none" aria-label="Raised sidewalk" poster="media/curb.jpg?v=3" src="media/curb.mp4"></video>
 <figcaption><button id="prev" aria-label="Previous simulation">←</button><span id="scene" aria-live="polite">Raised sidewalk</span><button id="next" aria-label="Next simulation">→</button></figcaption></figure>
 </div>
-</section>
+</details></section>
 </main>
 <footer><a href="#top">Back to top ↑</a></footer>
 </body></html>

@@ -49,3 +49,17 @@ figcaption{font-size:16px}
 .note{font-size:15px;margin:14px auto 0;text-wrap:balance}
 .note span{color:#006f65;font-weight:650}
 .note span+span{color:#925605}
+
+.screen{position:relative}
+.start{position:absolute;inset:0;border-radius:10px;display:flex;align-items:flex-end;padding:16px}
+.start[hidden]{display:none}
+.start svg{width:46px;height:46px;border:1px solid #ffffffab;padding:10px;background:#0b1b31cc;border-radius:50%}
+.start:hover svg{background:#1554c3}
+.single{max-width:1000px}
+details{margin-top:28px}
+summary{font-weight:600;cursor:pointer;color:var(--blue)}
+@media(max-width:700px){
+#perception .chapters{grid-template-columns:repeat(3,1fr)}
+#simulation .chapters{grid-template-columns:repeat(4,1fr)}
+.start{padding:9px}.start svg{width:34px;height:34px;padding:7px}
+}

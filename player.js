@@ -1,14 +1,17 @@
-const reel=document.querySelector('#reel');
-const chapters=[...document.querySelectorAll('.chapters button')];
-function play(video){ video.play().catch(()=>{}); }
-chapters.forEach(button=>button.onclick=()=>{
-  reel.currentTime=Number(button.dataset.time);
-  play(reel);
+function play(video){video.play().catch(()=>{});}
+document.querySelectorAll('.movie').forEach(section=>{
+  const video=section.querySelector('video');
+  const buttons=[...section.querySelectorAll('[data-time]')];
+  buttons.forEach(b=>b.onclick=()=>{
+    video.currentTime=Number(b.dataset.time);
+    play(video);
+  });
+  video.ontimeupdate=()=>{
+    const current=buttons.filter(b=>Number(b.dataset.time)<=video.currentTime).pop();
+    buttons.forEach(b=>b===current?b.setAttribute('aria-current','true'):b.removeAttribute('aria-current'));
+  };
+  video.ontimeupdate();
 });
-reel.ontimeupdate=()=>{
-  for(const button of chapters) button.removeAttribute('aria-current');
-  chapters.filter(b=>Number(b.dataset.time)<=reel.currentTime).pop()?.setAttribute('aria-current','true');
-};
 const scenes=[
   ['curb','Raised sidewalk'],['bridge','Elevated crossing'],['ramp','Ramp crossing'],
   ['landing','Stair landing'],['left','Left terrace'],['right','Right terrace'],['mixed','Mixed terrain']
@@ -27,7 +30,7 @@ function selectScene(i){
   index=(i+scenes.length)%scenes.length;
   const [key,name]=scenes[index];
   buttons.forEach((b,j)=>b.setAttribute('aria-pressed',String(j===index)));
-  sim.poster='media/'+key+'.jpg';
+  sim.poster='media/'+key+'.jpg?v=3';
   sim.src='media/'+key+'.mp4';
   sim.setAttribute('aria-label',name);
   document.querySelector('#scene').textContent=name;
@@ -45,4 +48,19 @@ players.forEach(video=>{
   observer.observe(video);
   video.onplay=()=>players.forEach(other=>{if(other!==video)other.pause()});
 });
-if(!matchMedia('(prefers-reduced-motion: reduce)').matches && !navigator.connection?.saveData && window.scrollY===0 && !location.hash)play(reel);
+
+document.querySelector('details').ontoggle=e=>{if(!e.target.open)sim.pause()};
+for (const video of players){
+  const frame=document.createElement('div');
+  frame.className='screen';
+  video.before(frame);
+  frame.append(video);
+  const playButton=document.createElement('button');
+  playButton.className='start';
+  playButton.setAttribute('aria-label','Play '+video.getAttribute('aria-label'));
+  playButton.innerHTML='<svg aria-hidden="true" viewBox="0 0 24 24"><path fill="white" d="M6 3L21 12L6 21Z"/></svg>';
+  frame.append(playButton);
+  video.controls=false;
+  playButton.onclick=()=>{video.controls=true;play(video)};
+  video.addEventListener('play',()=>{video.controls=true;playButton.hidden=true;});
+}
