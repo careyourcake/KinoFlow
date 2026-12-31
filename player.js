@@ -15,8 +15,36 @@ document.querySelectorAll('.movie').forEach(section=>{
   video.ontimeupdate();
 });
 const players=[...document.querySelectorAll('video')];
+const opening=document.getElementById('opening');
+const motion=document.getElementById('motion');
+const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)');
+let allowIntro=!reducedMotion.matches;
+let introVisible=false;
+motion.hidden=false;
+function syncButton(){
+  motion.classList.toggle('playing',!opening.paused);
+  motion.setAttribute('aria-label',opening.paused?'Play opening animation':'Pause opening animation');
+}
+opening.muted=true;
+opening.addEventListener('playing',syncButton);
+opening.addEventListener('pause',syncButton);
+motion.onclick=()=>{
+  allowIntro=opening.paused;
+  if(allowIntro)play(opening);
+  else opening.pause();
+};
+reducedMotion.addEventListener('change',event=>{
+  allowIntro=!event.matches;
+  if(!allowIntro)opening.pause();
+  else if(introVisible)play(opening);
+});
+
 const observer=new IntersectionObserver(entries=>{
   entries.forEach(({target,isIntersecting})=>{
+    if(target===opening){
+      introVisible=isIntersecting;
+      if(isIntersecting && allowIntro && players.every(v=>v.paused))play(opening);
+    }
     if(!isIntersecting&&!target.matches(':fullscreen'))target.pause();
   });
 });
@@ -26,6 +54,7 @@ players.forEach(video=>{
 });
 
 for (const video of players){
+  if(video===opening)continue;
   const frame=document.createElement('div');
   frame.className='screen';
   video.before(frame);

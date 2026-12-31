@@ -6,18 +6,30 @@
 <title>KinoFlow · Video demonstrations</title>
 <meta name="description" content="A quadruped navigating among pedestrians on stairs, slopes, grass and narrow paths. Real-world demonstrations, onboard perception replay and simulation.">
 <meta name="referrer" content="no-referrer">
-<link rel="stylesheet" href="style.css?v=6">
-<script defer src="player.js?v=6"></script>
+<link rel="preload" href="media/intro.webp" as="image" fetchpriority="high">
+<link rel="stylesheet" href="style.css?v=7">
+<script defer src="player.js?v=7"></script>
 </head>
 <body id="top">
 <header>
-<h1><span><svg viewBox="0 0 74 60" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"><path d="M4 28C35 28 29 5 62 5"/><path d="M4 37C34 37 39 24 68 24" opacity=".72"/><path d="M4 46C29 46 40 55 62 48" stroke="#00897b"/></g></svg>KinoFlow</span>Guiding Flow Matching with Execution Risk<br> for Legged Navigation Among Pedestrians</h1>
+<h1>KinoFlow — Guiding Flow Matching with Execution Risk for Legged Navigation Among Pedestrians</h1>
+<div class="opening">
+<video id="opening" aria-label="KinoFlow opening montage of four field trials and two Isaac Lab trials" muted playsinline loop poster="media/intro.webp" preload="none">
+<source src="media/intro-896.mp4" type="video/mp4" media="(max-width:700px)">
+<source src="media/intro-1440.mp4" type="video/mp4">
+</video>
+<button hidden id="motion" type="button" aria-label="Play opening animation" aria-controls="opening">
+<svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path class="go" d="M6 3L21 12L6 21Z"/><path class="stop" d="M5 4h5v16H5zM14 4h5v16h-5z"/></svg>
+</button>
+</div>
 <p>Anonymous Authors</p>
 <nav aria-label="Video sections"><a href="#field">Real world</a><a href="#perception">Perception</a><a href="#simulation">Simulation</a></nav>
 </header>
 <main>
+<section id="field">
+<h2>Real-world demonstrations</h2>
 <div class="feature movie">
-<video aria-label="Five encounters at original speed with four annotated freeze frames" id="reel" poster="media/encounters.jpg?v=3" src="media/encounters.mp4?v=4" controls muted playsinline loop preload="metadata"></video>
+<video aria-label="Five encounters at original speed with four annotated freeze frames" id="reel" poster="media/field-cover.jpg" src="media/encounters.mp4?v=4" controls muted playsinline loop preload="none"></video>
 <div class="chapters" aria-label="Highlights chapters">
 <button data-time="0" aria-current="true"><time>0:00</time>Left edge</button>
 <button data-time="12"><time>0:12</time>Right edge</button>
@@ -27,9 +39,7 @@
 </div>
 <p class="note">The gap is on the robot’s left in the first pass and on its right in the second. Red marks the fall hazard. The <span>teal arrows</span> illustrate how the robot passes. Both are editorial annotations.</p>
 </div>
-<section id="field">
-<h2>Real-world demonstrations</h2>
-<p>Seven individual recordings at original speed.</p>
+<h3>Individual recordings</h3>
 <div class="gallery portrait">
 <figure><video controls muted playsinline loop preload="none" aria-label="Indoor corridor" poster="media/hall.jpg?v=3" src="media/hall.mp4"></video><figcaption>Indoor corridor</figcaption></figure>
 <figure><video controls muted playsinline loop preload="none" aria-label="Stair ascent" poster="media/steps.jpg?v=3" src="media/steps.mp4"></video><figcaption>Stair ascent</figcaption></figure>
