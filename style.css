@@ -26,13 +26,7 @@ h2{font-size:clamp(27px,3.2vw,38px);letter-spacing:-.035em;line-height:1.2}
 .portrait video{aspect-ratio:9/16}
 .wide{grid-template-columns:repeat(2,1fr)}
 figcaption{font-size:17px;font-weight:600;margin-top:12px}
-.single,.sim{max-width:850px;margin:28px auto 0}
-.sim video{aspect-ratio:3/2}
-.switch{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:0 auto 20px}
-.switch button,.sim figcaption button{padding:10px 14px;font-size:15px;color:#385173;border-radius:20px;background:#f0f4fa}
-.switch button[aria-pressed=true],.sim button:hover{background:#143660;color:white}
-.sim figcaption{display:flex;align-items:center;justify-content:space-between}
-.sim figcaption button{font-size:23px;line-height:1}
+.single{max-width:850px;margin:28px auto 0}
 footer{padding:22px 0 36px;background:#f5f8fc}
 @media(max-width:700px){
 header{padding:25px 10px 20px}h1 br{display:none}
@@ -43,7 +37,6 @@ p{font-size:16px}
 section{padding:38px 0}.gallery{grid-template-columns:1fr;gap:24px}
 .portrait{max-width:340px;margin-inline:auto}
 figcaption{font-size:16px}
-.switch button{font-size:13px;padding:9px 10px}
 }
 
 .note{font-size:15px;margin:14px auto 0;text-wrap:balance}
@@ -56,10 +49,17 @@ figcaption{font-size:16px}
 .start svg{width:46px;height:46px;border:1px solid #ffffffab;padding:10px;background:#0b1b31cc;border-radius:50%}
 .start:hover svg{background:#1554c3}
 .single{max-width:1000px}
-details{margin-top:28px}
-summary{font-weight:600;cursor:pointer;color:var(--blue)}
 @media(max-width:700px){
 #perception .chapters{grid-template-columns:repeat(3,1fr)}
 #simulation .chapters{grid-template-columns:repeat(4,1fr)}
 .start{padding:9px}.start svg{width:34px;height:34px;padding:7px}
+}
+
+#simulation .outcome{font-weight:550;color:#163752;max-width:770px;min-height:3.2em}
+#simulation .chapters small{display:block;margin-top:3px;font-size:13px;color:var(--muted);font-weight:400}
+#simulation .start{align-items:center;justify-content:center}
+#simulation .start svg{width:56px;height:56px}
+@media(max-width:700px){
+#simulation .chapters{grid-template-columns:repeat(2,1fr)}
+#simulation .start svg{width:34px;height:34px}
 }

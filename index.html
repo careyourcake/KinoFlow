@@ -6,8 +6,8 @@
 <title>KinoFlow · Video demonstrations</title>
 <meta name="description" content="A quadruped navigating among pedestrians on stairs, slopes, grass and narrow paths. Real-world demonstrations, onboard perception replay and simulation.">
 <meta name="referrer" content="no-referrer">
-<link rel="stylesheet" href="style.css?v=3">
-<script defer src="player.js?v=3"></script>
+<link rel="stylesheet" href="style.css?v=5">
+<script defer src="player.js?v=5"></script>
 </head>
 <body id="top">
 <header>
@@ -51,16 +51,17 @@
 </section>
 <section id="simulation">
 <h2>Simulation</h2>
-<p>Seven encounters in Isaac Lab. The inset shows the full scene, with a green frame around the close-up. Orange capsules represent pedestrians.</p>
-<div class="single movie"><video id="simulationCut" controls muted playsinline loop preload="none" aria-label="Seven simulation excerpts" poster="media/simulation.jpg?v=3" src="media/simulation.mp4"></video>
-<div class="chapters" aria-label="Seven simulation excerpts chapters"><button data-time="0"><time>0:00</time>Sidewalk</button><button data-time="6"><time>0:06</time>Crossing</button><button data-time="12"><time>0:12</time>Ramp</button><button data-time="18"><time>0:18</time>Landing</button><button data-time="24"><time>0:24</time>Mixed</button><button data-time="30"><time>0:30</time>Left terrace</button><button data-time="36"><time>0:36</time>Right terrace</button></div></div>
-<details><summary>Watch the seven full simulations</summary>
-<div class="sim">
-<div class="switch" role="group" aria-label="Select a simulation"></div>
-<figure><video id="simPlayer" controls muted playsinline loop preload="none" aria-label="Raised sidewalk" poster="media/curb.jpg?v=3" src="media/curb.mp4"></video>
-<figcaption><button id="prev" aria-label="Previous simulation">←</button><span id="scene" aria-live="polite">Raised sidewalk</span><button id="next" aria-label="Next simulation">→</button></figcaption></figure>
-</div>
-</details></section>
+<p>Four selected trials from Isaac Lab, replayed in 3D from recorded states. KinoFlow and each adapted baseline start with the same terrain and pedestrian motion. Each side stops at its own outcome.</p>
+<div class="single movie"><video id="simulationCut" controls muted playsinline preload="none" aria-label="Four paired simulation replays with goals and failures" poster="media/paired.jpg" src="media/paired.mp4"></video>
+<div class="chapters" aria-label="Paired trials">
+<button data-time="0" data-outcome="KinoFlow reaches the goal. Feetend rolls 57° on the side slope, exceeding the 55° limit."><time>0:00</time>Side slope<small>Feetend</small></button>
+<button data-time="12" data-outcome="KinoFlow passes the pedestrians and reaches the goal. T-MPC++ collides with a pedestrian on the landing."><time>0:12</time>Stair landing<small>T-MPC++</small></button>
+<button data-time="24" data-outcome="KinoFlow reaches the goal. SO-SCOPE+DWA collides with a pedestrian on the sidewalk."><time>0:24</time>Raised sidewalk<small>SO-SCOPE+DWA</small></button>
+<button data-time="35" data-outcome="KinoFlow collides with a pedestrian on the ramp. SO-SCOPE+DWA reaches the goal."><time>0:35</time>Ramp crossing<small>SO-SCOPE+DWA</small></button>
+</div></div>
+<p class="outcome" aria-live="polite">KinoFlow reaches the goal. Feetend rolls 57° on the side slope, exceeding the 55° limit.</p>
+<p class="note">Blue lines trace the robots’ paths. Orange capsules represent pedestrians. The green circle marks the 0.70 m goal radius. A red ring marks a collision or loss of balance.</p>
+</section>
 </main>
 <footer><a href="#top">Back to top ↑</a></footer>
 </body></html>
