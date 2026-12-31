@@ -3,68 +3,60 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>KinoFlow | Legged Navigation Among Pedestrians</title>
-<meta name="description" content="KinoFlow uses predicted locomotion risk to guide flow matching as a legged robot navigates around pedestrians on uneven terrain.">
-<meta property="og:image" content="https://careyourcake.github.io/KinoFlow/assets/architecture.png">
+<title>KinoFlow · Video demonstrations</title>
+<meta name="description" content="A quadruped navigating among pedestrians on stairs, slopes, grass and narrow paths. Real-world demonstrations, onboard perception replay and simulation.">
+<meta name="referrer" content="no-referrer">
 <link rel="stylesheet" href="style.css">
+<script defer src="player.js"></script>
 </head>
 <body id="top">
 <header>
-<h1><span><svg viewBox="0 0 74 60" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"><path d="M4 28C35 28 29 5 62 5"/><path d="M4 37C34 37 39 24 68 24" opacity=".72"/><path d="M4 46C29 46 40 55 62 48" stroke="#00897b"/></g></svg>KinoFlow</span>
-Guiding Flow Matching with Execution Risk<br> for Legged Navigation Among Pedestrians</h1>
-<nav aria-label="Project sections"><a href="#method">Method</a><a href="#simulation">Simulation</a><a href="#results">Results</a><a href="#hardware">Real world</a></nav>
+<h1><span><svg viewBox="0 0 74 60" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"><path d="M4 28C35 28 29 5 62 5"/><path d="M4 37C34 37 39 24 68 24" opacity=".72"/><path d="M4 46C29 46 40 55 62 48" stroke="#00897b"/></g></svg>KinoFlow</span>Guiding Flow Matching with Execution Risk<br> for Legged Navigation Among Pedestrians</h1>
+<p>Anonymous Authors</p>
+<nav aria-label="Video sections"><a href="#field">Real world</a><a href="#perception">Perception</a><a href="#simulation">Simulation</a></nav>
 </header>
 <main>
-<figure class="hero">
-<a href="assets/architecture.png"><img src="assets/architecture.png" alt="KinoFlow architecture. The pedestrian forecast and terrain queries jointly correct the dashed candidate path near the curb before the next flow step."></a>
-<figcaption>At each flow step, predicted execution risk steers the next set of commands. The final selector chooses among 12 candidates.</figcaption>
-</figure>
-<section id="method">
-<h2>How does a robot choose where to pass?</h2>
-<p>A quadruped can sidestep a pedestrian and still lose its footing at the edge of a sidewalk. KinoFlow asks whether the robot can execute a maneuver while the planner is still generating it.</p>
-<p>At each of four flow steps, KinoFlow estimates how each command sequence will end. A differentiable model predicts the robot’s motion under a fixed locomotion controller, using nine terrain heights around each predicted body pose. The planner combines the risk of losing support or stability with pedestrian clearance, smoothness and progress toward the goal.</p>
-<p>The gradient of this objective adjusts the commands that enter the next step. After the last update, a separate feasibility check ranks the candidates. The robot executes the first command and replans at 10 Hz.</p>
+<div class="feature">
+<video aria-label="Five chapters of real-world highlights, played at original speed" id="reel" poster="media/reel.jpg" src="media/reel.mp4" controls muted playsinline loop preload="metadata"></video>
+<div class="chapters" aria-label="Highlights chapters">
+<button data-time="0" aria-current="true"><time>0:00</time>Three encounters</button>
+<button data-time="9"><time>0:09</time>Path edge</button>
+<button data-time="16"><time>0:16</time>Grass and pavers</button>
+<button data-time="23"><time>0:23</time>Downhill</button>
+<button data-time="29"><time>0:29</time>Riverside path</button>
+</div>
+</div>
+<section id="field">
+<h2>Real-world demonstrations</h2>
+<p>Seven individual recordings at original speed.</p>
+<div class="gallery portrait">
+<figure><video controls muted playsinline loop preload="none" aria-label="Indoor corridor" poster="media/hall.jpg" src="media/hall.mp4"></video><figcaption>Indoor corridor</figcaption></figure>
+<figure><video controls muted playsinline loop preload="none" aria-label="Stair ascent" poster="media/steps.jpg" src="media/steps.mp4"></video><figcaption>Stair ascent</figcaption></figure>
+<figure><video controls muted playsinline loop preload="none" aria-label="Uphill ramp" poster="media/up.jpg" src="media/up.mp4"></video><figcaption>Uphill ramp</figcaption></figure>
+</div>
+<div class="gallery wide">
+<figure><video controls muted playsinline loop preload="none" aria-label="Path edge · Side view" poster="media/east.jpg" src="media/east.mp4"></video><figcaption>Path edge · Right pass</figcaption></figure>
+<figure><video controls muted playsinline loop preload="none" aria-label="Riverside path · Rear view" poster="media/west.jpg" src="media/west.mp4"></video><figcaption>Path edge · Left pass</figcaption></figure>
+<figure><video controls muted playsinline loop preload="none" aria-label="Grass and paving stones" poster="media/grass.jpg" src="media/grass.mp4"></video><figcaption>Grass and paving stones</figcaption></figure>
+<figure><video controls muted playsinline loop preload="none" aria-label="Downhill ramp" poster="media/down.jpg" src="media/down.mp4"></video><figcaption>Downhill ramp</figcaption></figure>
+</div>
+</section>
+<section id="perception">
+<h2>Onboard perception</h2>
+<p>Replay of a separate onboard recording. The 11 × 11 grid shows estimated terrain height. The 16 rays show range estimates across the forward 100° field of view.</p>
+<div class="single">
+<figure><video controls muted playsinline loop preload="none" aria-label="Sensor log replay · 98 samples" poster="media/sensing.jpg" src="media/sensing.mp4"></video><figcaption>Sensor log replay · 98 samples</figcaption></figure>
+</div>
 </section>
 <section id="simulation">
-<h2>Navigation in simulation</h2>
-<div class="scenes">
-<figure><a href="assets/sidewalk_edge.png"><img loading="lazy" src="assets/sidewalk_edge.png" alt="Quadruped at the edge of a raised sidewalk near two pedestrians"></a><figcaption>Raised sidewalk</figcaption></figure>
-<figure><a href="assets/narrow_elevated.png"><img loading="lazy" src="assets/narrow_elevated.png" alt="Pedestrian and quadruped sharing a narrow raised crossing"></a><figcaption>Narrow elevated crossing</figcaption></figure>
-<figure><a href="assets/mixed_outdoor.png"><img loading="lazy" src="assets/mixed_outdoor.png" alt="Pedestrians crossing a sloped section between two level platforms"></a><figcaption>Mixed outdoor terrain</figcaption></figure>
+<h2>Simulation</h2>
+<p>Seven simulated encounters in Isaac Lab. Orange capsules represent pedestrians.</p>
+<div class="sim">
+<div class="switch" role="group" aria-label="Select a simulation"></div>
+<figure><video id="simPlayer" controls muted playsinline loop preload="none" aria-label="Raised sidewalk" poster="media/curb.jpg" src="media/curb.mp4"></video>
+<figcaption><button id="prev" aria-label="Previous simulation">←</button><span id="scene" aria-live="polite">Raised sidewalk</span><button id="next" aria-label="Next simulation">→</button></figcaption></figure>
 </div>
-<p>These Isaac Lab scenes illustrate three of seven terrain families. In the held-out test, all eight planners face the same 252 encounters across six seeds. The terrain geometry and pedestrian starting positions and speeds vary between encounters.</p>
-</section>
-<section id="results">
-<h2>Held-out results</h2>
-<p>KinoFlow completed <strong>98.6%</strong> of easy trials, <strong>80.6%</strong> of medium trials and <strong>81.9%</strong> of hard trials. On hard terrain, it had the highest success rate and the lowest combined rate of collisions and physical failures among the eight planners.</p>
-<figure><a href="assets/fig3_benchmark_curves.png"><img loading="lazy" src="assets/fig3_benchmark_curves.png" alt="Success by difficulty and hard-tier success versus pedestrian collisions and physical failures"></a>
-<figcaption>Held-out test · 72 easy, 108 medium and 72 hard encounters</figcaption></figure>
-<p>Across the test set, KinoFlow and SO-SCOPE+DWA each recorded seven pedestrian collisions. KinoFlow had fewer physical failures (10 vs. 20) but more timeouts (18 vs. 0).</p>
-<h2>When does guidance change the plan?</h2>
-<p>On a separate set of 252 paired development trials, unconstrained flow succeeded in 75.0% of trials. Either joint guidance or terminal selection alone reached 84.1%. Combining them reached 86.9%.</p>
-<figure><a href="assets/fig4_mechanism_curves.png"><img loading="lazy" src="assets/fig4_mechanism_curves.png" alt="Paired success for six development seeds, endpoint separation during four flow updates, and integration step budget comparison"></a>
-<figcaption>Development experiments · Paired ablations and replay with fixed observations and noise</figcaption></figure>
-<p>To isolate the execution gradient, we replayed the first 126 development episodes with that gradient switched on and off. At 283 high-risk decisions, the mean separation between predicted endpoints grew from 0.91 mm after the first update to 9.59 mm after the fourth. The selected candidate changed at 44 of those decisions.</p>
-</section>
-<section id="hardware">
-<h2>Real-world demonstrations</h2>
-<p>Hardware footage and results will appear here.</p>
 </section>
 </main>
-<footer><a href="#top">KinoFlow ↑</a><a href="https://github.com/careyourcake/KinoFlow">Project website source ↗</a></footer>
-<dialog aria-label="Enlarged figure"><button aria-label="Close figure">×</button><img alt=""></dialog>
-<script>
-const modal = document.querySelector('dialog');
-if (modal.showModal) {
-  document.querySelectorAll('figure a').forEach(link => link.onclick = e => {
-    if (e.metaKey || e.ctrlKey || e.shiftKey) return;
-    e.preventDefault();
-    const image = modal.querySelector('img');
-    image.src = link.href;
-    image.alt = link.firstElementChild.alt;
-    modal.showModal();
-  });
-  modal.onclick = () => modal.close();
-}
-</script>
+<footer><a href="#top">Back to top ↑</a></footer>
 </body></html>
