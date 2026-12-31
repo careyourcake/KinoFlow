@@ -52,10 +52,6 @@ section{padding:38px 0}.gallery{grid-template-columns:1fr;gap:24px}
 figcaption{font-size:16px}
 }
 
-.note{font-size:15px;margin:14px auto 0;text-wrap:balance}
-.note span{color:#006f65;font-weight:650}
-.note span+span{color:#925605}
-
 .screen{position:relative}
 .start{position:absolute;inset:0;border-radius:10px;display:flex;align-items:flex-end;padding:16px}
 .start[hidden]{display:none}
@@ -64,16 +60,12 @@ figcaption{font-size:16px}
 .single{max-width:1000px}
 @media(max-width:700px){
 #perception .chapters{grid-template-columns:repeat(3,1fr)}
-#simulation .chapters{grid-template-columns:repeat(4,1fr)}
 .start{padding:9px}.start svg{width:34px;height:34px;padding:7px}
 }
 
-#simulation .outcome{font-weight:550;color:#163752;max-width:770px;min-height:3.2em}
-#simulation .chapters small{display:block;margin-top:3px;font-size:13px;color:var(--muted);font-weight:400}
 #simulation .start{align-items:center;justify-content:center}
 #simulation .start svg{width:56px;height:56px}
 @media(max-width:700px){
-#simulation .chapters{grid-template-columns:repeat(2,1fr)}
 #simulation .start svg{width:34px;height:34px}
 }
 
@@ -103,16 +95,3 @@ figcaption{font-size:16px}
   nav{display:grid;grid-template-columns:1fr 1fr}
   #mechanism .chapters button{font-size:11px}
 }
-
-.opening .chapters{margin-top:9px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
-.opening .chapters button{display:flex;flex-direction:row;justify-content:center;align-items:center;gap:9px;padding:10px 0}
-.opening .chapters time{font-size:.9em}
-@media(max-width:650px){
-  .opening .chapters button{flex-direction:column;gap:2px;padding:6px 0}
-}
-
-.cut-mode{display:flex;padding:4px;gap:4px;background:#edf3f6;border-radius:10px;max-width:380px;margin:0 auto 14px}
-.cut-mode button{flex:1;font-size:14px;line-height:34px;border-radius:7px;color:#37506b}
-.cut-mode button[aria-pressed=true]{background:var(--teal);color:white}
-#simulation [data-cut="highlights"] .focus{display:none}
-@media(max-width:365px){.opening .chapters button{font-size:11px}}

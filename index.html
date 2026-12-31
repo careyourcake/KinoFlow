@@ -7,8 +7,8 @@
 <meta name="description" content="A quadruped navigating among pedestrians on stairs, slopes, grass and narrow paths. Real-world demonstrations, onboard perception replay and simulation.">
 <meta name="referrer" content="no-referrer">
 <link rel="preload" href="media/overview15.jpg" as="image" fetchpriority="high">
-<link rel="stylesheet" href="style.css?v=14">
-<script defer src="player.js?v=14"></script>
+<link rel="stylesheet" href="style.css?v=16">
+<script defer src="player.js?v=16"></script>
 </head>
 <body id="top">
 <header>
@@ -19,13 +19,6 @@
 <source src="media/overview15-896.mp4" type="video/mp4" media="(max-width:700px)">
 <source src="media/overview15-1440.mp4" type="video/mp4">
 </video>
-<div class="chapters" role="group" aria-label="Overview chapters">
-<button type="button" data-time="0" aria-current="true"><time>0:00</time>Opening</button>
-<button type="button" data-time="4"><time>0:04</time>Riverside</button>
-<button type="button" data-time="14.1"><time>0:14</time>Stairs</button>
-<button type="button" data-time="19.3"><time>0:19</time>Downhill</button>
-<button type="button" data-time="24.1"><time>0:24</time>Grass</button>
-</div>
 </div>
 <nav aria-label="Video sections"><a href="#field">Real world</a><a href="#perception">Perception</a><a href="#simulation">Simulation</a><a href="#mechanism">Mechanism</a></nav>
 </header>
@@ -34,14 +27,6 @@
 <h2>Real-world demonstrations</h2>
 <div class="feature movie">
 <video aria-label="Five encounters at original speed with two annotated freeze frames" id="reel" poster="media/field-cover.jpg" src="media/field8.mp4" controls muted playsinline preload="none"></video>
-<div class="chapters" aria-label="Highlights chapters">
-<button data-time="0" aria-current="true"><time>0:00</time>Left edge</button>
-<button data-time="12"><time>0:12</time>Right edge</button>
-<button data-time="23"><time>0:23</time>Stair ascent</button>
-<button data-time="33"><time>0:33</time>Uphill</button>
-<button data-time="44"><time>0:44</time>Downhill</button>
-</div>
-<p class="note">The gap is on the robot’s left in the first pass and on its right in the second. Red marks the fall hazard. The <span>teal arrows</span> illustrate how the robot passes. Both are editorial annotations.</p>
 </div>
 <h3>Individual recordings</h3>
 <div class="gallery portrait">
@@ -57,37 +42,22 @@
 </section>
 <section id="perception">
 <h2>Onboard perception</h2>
-<p>Three independent sensor recordings. Each view follows the same clock within a run. The distance trace stops when no pedestrian is detected.</p>
 <div class="single movie"><video id="sensors" controls muted playsinline loop preload="none" aria-label="Onboard perception" poster="media/sensors.jpg?v=3" src="media/sensors.mp4"></video>
 <div class="chapters" aria-label="Onboard perception chapters"><button data-time="0"><time>0:00</time>Run 01</button><button data-time="10"><time>0:10</time>Run 02</button><button data-time="20"><time>0:20</time>Run 03</button></div></div>
-<p class="note">The grid shows estimated terrain height. The scan spans 100° in front of the robot. The motion trace starts from the robot’s initial pose in each excerpt.</p>
 </section>
 <section id="simulation">
 <h2>Simulation</h2>
-<p>Four selected trials, rendered in Isaac Lab. KinoFlow and each adapted baseline face the same terrain and pedestrian traffic. The camera follows each robot until it reaches the green goal zone or the trial ends in failure.</p>
-<div class="single movie" data-view="both" data-cut="paired">
-<div class="cut-mode" role="group" aria-label="Simulation playback">
-<button type="button" data-cut-mode="paired" aria-pressed="true">Paired trials · 1×</button>
-<button type="button" data-cut-mode="highlights" aria-pressed="false">Highlights · 2×</button>
-</div>
+<div class="single movie" data-view="both">
 <div class="focus" role="group" aria-label="Simulation view">
 <button type="button" data-focus="both" aria-pressed="true">Both</button>
 <button type="button" data-focus="left" aria-pressed="false">KinoFlow</button>
 <button type="button" data-focus="right" aria-pressed="false">Baseline</button>
 </div>
 <video id="simulationCut" controls muted playsinline preload="none" aria-label="Isaac Lab comparisons of four pedestrian encounters" poster="media/isaac.jpg" src="media/isaac.mp4"></video>
-<div class="chapters" aria-label="Simulation chapters">
-<button data-time="0" data-outcome="KinoFlow passes on level ground. Feetend moves onto the side slope and rolls 57°, beyond the 55° limit."><time>0:00</time>Side slope<small>Feetend</small></button>
-<button data-time="12" data-outcome="KinoFlow takes a wider path across the landing. T-MPC++ passes the first pedestrian but collides with the second."><time>0:12</time>Stair landing<small>T-MPC++</small></button>
-<button data-time="24" data-outcome="KinoFlow steps down and climbs back onto the sidewalk. SO-SCOPE+DWA backs up and collides with a pedestrian."><time>0:24</time>Raised sidewalk<small>SO-SCOPE+DWA</small></button>
-<button data-time="35" data-outcome="KinoFlow collides with a pedestrian on the ramp. SO-SCOPE+DWA reaches the goal."><time>0:35</time>Ramp crossing<small>SO-SCOPE+DWA</small></button>
-</div></div>
-<p class="outcome" aria-live="polite">KinoFlow passes on level ground. Feetend moves onto the side slope and rolls 57°, beyond the 55° limit.</p>
-<p class="note">The paired view replays recorded motion at 1×. Highlights show the baseline followed by KinoFlow at 2×. Animated pedestrians follow the original tracks. Collision labels use the recorded 0.36 m distance threshold, independent of the character meshes.</p>
+</div>
 </section>
 <section id="mechanism">
 <h2>How execution risk guides flow matching</h2>
-<p>KinoFlow predicts how the robot would move for each of 12 candidate command sequences. It uses predicted execution risk to refine the sequences during flow matching, before selecting one.</p>
 <div class="single movie">
 <video id="mechanismCut" controls muted playsinline preload="none" aria-label="KinoFlow replanning as pedestrians pass on a raised walkway and two inclines" poster="media/flow11.jpg" src="media/flow12.mp4"></video>
 <div class="chapters" aria-label="Planning replay chapters">

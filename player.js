@@ -2,13 +2,14 @@ function play(video){video.play().catch(()=>{});}
 document.querySelectorAll('.movie').forEach(section=>{
   const video=section.querySelector('video');
   const buttons=[...section.querySelectorAll('[data-time]')];
+  if(!buttons.length)return;
   buttons.forEach(b=>b.onclick=()=>{
     video.currentTime=Number(b.dataset.time);
     play(video);
   });
   const outcome=section.parentElement.querySelector(".outcome");
   video.ontimeupdate=()=>{
-    const current=[...section.querySelectorAll("[data-time]")].filter(b=>Number(b.dataset.time)<=video.currentTime).pop();
+    const current=buttons.filter(b=>Number(b.dataset.time)<=video.currentTime).pop();
     if(outcome && current && outcome.textContent!==current.dataset.outcome) outcome.textContent=current.dataset.outcome;
     buttons.forEach(b=>b===current?b.setAttribute('aria-current','true'):b.removeAttribute('aria-current'));
   };
@@ -67,34 +68,4 @@ focusButtons.forEach(button => {
     button.closest('.movie').dataset.view = button.dataset.focus;
     focusButtons.forEach(choice => choice.setAttribute('aria-pressed', String(choice === button)));
   };
-});
-
-const sim=document.querySelector('#simulation .movie');
-const simPlayer=sim.querySelector('video');
-const simChapters=sim.querySelector('.chapters');
-const trials=[...simChapters.children];
-const modes=sim.querySelectorAll('[data-cut-mode]');
-const cuts={
-  paired:{file:'isaac',order:[0,1,2,3],times:[0,12,24,35]},
-  highlights:{file:'trials14',order:[0,1,3,2],times:[0,6.5,13,19.5]}
-};
-modes.forEach(choice=>choice.onclick=()=>{
-  const mode=choice.dataset.cutMode;
-  if(mode===sim.dataset.cut)return;
-  const active=simChapters.querySelector('[aria-current]')||trials[0];
-  const cut=cuts[mode];
-  simPlayer.pause();
-  sim.dataset.cut=mode;
-  focusButtons[0].click();
-  modes.forEach(button=>button.setAttribute('aria-pressed',String(button===choice)));
-  cut.order.forEach((index,i)=>{
-    const chapter=trials[index], time=cut.times[i];
-    chapter.dataset.time=time;
-    chapter.querySelector('time').textContent='0:'+String(Math.round(time)).padStart(2,'0');
-    simChapters.append(chapter);
-  });
-  simPlayer.poster='media/'+cut.file+'.jpg';
-  simPlayer.src='media/'+cut.file+'.mp4';
-  simPlayer.currentTime=Number(active.dataset.time);
-  play(simPlayer);
 });
