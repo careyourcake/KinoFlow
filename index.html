@@ -7,8 +7,8 @@
 <meta name="description" content="A quadruped navigating among pedestrians on stairs, slopes, grass and narrow paths. Real-world demonstrations, onboard perception replay and simulation.">
 <meta name="referrer" content="no-referrer">
 <link rel="preload" href="media/overview15.jpg" as="image" fetchpriority="high">
-<link rel="stylesheet" href="style.css?v=16">
-<script defer src="player.js?v=16"></script>
+<link rel="stylesheet" href="style.css?v=17">
+<script defer src="player.js?v=17"></script>
 </head>
 <body id="top">
 <header>
@@ -42,8 +42,9 @@
 </section>
 <section id="perception">
 <h2>Onboard perception</h2>
-<div class="single movie"><video id="sensors" controls muted playsinline loop preload="none" aria-label="Onboard perception" poster="media/sensors.jpg?v=3" src="media/sensors.mp4"></video>
-<div class="chapters" aria-label="Onboard perception chapters"><button data-time="0"><time>0:00</time>Run 01</button><button data-time="10"><time>0:10</time>Run 02</button><button data-time="20"><time>0:20</time>Run 03</button></div></div>
+<div class="single movie">
+<video id="sensors" controls muted playsinline loop preload="none" aria-label="Onboard perception" poster="media/sensors.jpg?v=3" src="media/sensors.mp4"></video>
+</div>
 </section>
 <section id="simulation">
 <h2>Simulation</h2>
@@ -60,23 +61,7 @@
 <h2>How execution risk guides flow matching</h2>
 <div class="single movie">
 <video id="mechanismCut" controls muted playsinline preload="none" aria-label="KinoFlow replanning as pedestrians pass on a raised walkway and two inclines" poster="media/flow11.jpg" src="media/flow12.mp4"></video>
-<div class="chapters" aria-label="Planning replay chapters">
-<button data-time="0" data-outcome="The robot steps down to pass. Thin lines show predicted paths. Teal marks the planner’s choice, updated every 0.1 seconds."><time>0:00</time>Walkway</button>
-<button data-time="4.4" data-outcome="Pedestrians cross the ramp. The camera moves in as the robot replans on the slope."><time>0:04.4</time>Crossing</button>
-<button data-time="6.4" data-outcome="Watch the four updates at one decision. Nine paths initially exceed the hazard limit, marked in amber. Two remain above it after the final update."><time>0:06.4</time>Updates</button>
-<button data-time="12.9" data-outcome="A pedestrian approaches head-on. We replay this decision from the same observation with the same starting samples."><time>0:12.9</time>Incline</button>
-<button data-time="14.68" data-outcome="Turning on the execution gradient changes which path wins. The dashed white line shows the alternative. The robot follows the teal choice and then replans."><time>0:14.7</time>Choice</button>
-<button data-time="20" data-outcome="The pedestrian clears the path. The robot turns back uphill and reaches the green goal zone in the same trial."><time>0:20</time>Goal</button>
-</div></div>
-<p class="outcome" aria-live="polite">The robot steps down to pass. Thin lines show predicted paths. Teal marks the planner’s choice, updated every 0.1 seconds.</p>
-<details>
-<summary>What changed in the two replays?</summary>
-<p>These are three selected Isaac Lab excerpts. The last one follows the robot all the way to the goal. We hold the simulated state during the two camera orbits. Paths show 1.2&nbsp;s of predicted horizontal body motion at the body height of each decision. Between decisions the overlay retains the latest prediction. Teal marks the selected path, including fallback choices.</p>
-<p><strong>Ramp crossing.</strong> The amber dashes mark predictions above the execution hazard threshold. Across the four updates, the count goes from 9 to 3, 1, 3 and finally 2. With the execution gradient off, 3 finish above the limit. Both runs choose the same candidate here.</p>
-<p><strong>Head-on encounter.</strong> With the execution gradient on, a candidate narrowly clears the pedestrian margin and becomes the selected path. Its predicted endpoint moves 2.1&nbsp;mm compared with the same candidate without that gradient. The two <em>selected</em> endpoints differ by 32.7&nbsp;cm because the planner changes its choice.</p>
-<p>Both comparisons hold the observation, initial noise, pedestrian guidance and final checks fixed. Intermediate predictions use extrapolated commands. Removing the execution gradient changed the selected index in 88 of 13,455 decisions across 126 reference episodes. These replays compare predictions. They cannot establish how the alternative would perform in closed loop.</p>
-<p><a href="media/decisions11.csv" download>Download the candidate data for both decisions (CSV)</a></p>
-</details>
+</div>
 </section>
 </main>
 <footer><a href="#top">Back to top ↑</a></footer>

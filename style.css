@@ -6,7 +6,6 @@ h1{font-size:clamp(27px,3.1vw,42px);line-height:1.14;font-weight:700;max-width:1
 h1 span{color:#1855ad}
 .authors{font-size:18px;margin:12px auto 20px}
 .opening{width:min(1040px,112vh,100%);margin:auto}
-#mechanism .chapters{grid-template-columns:repeat(6,minmax(0,1fr))}
 h3{font-size:24px;margin:50px 0 0;letter-spacing:-.025em}
 .opening video{background:#fff}
 #field{padding-top:44px}
@@ -22,10 +21,6 @@ button{border:none;background:none}
 video{display:block;width:100%;height:auto;background:#091c31;aspect-ratio:16/9;border-radius:10px}
 .feature,section{max-width:1060px;width:92%;margin:auto}
 .feature{max-width:1000px}
-.chapters{display:flex;justify-content:center;margin:14px 0 0}
-.chapters button{flex:1;line-height:1.4;font-size:15px;color:#465877;padding:12px 4px;border-top:3px solid #e4eaf1}
-time{display:block;color:var(--muted);font-size:13px;font-weight:500;font-variant-numeric:tabular-nums}
-.chapters button[aria-current],.chapters button:hover{border-color:var(--teal);color:var(--teal)}
 section{padding:60px 0}
 section+section{border-top:1px solid #dce4ef}
 h2{font-size:clamp(27px,3.2vw,38px);letter-spacing:-.035em;line-height:1.2}
@@ -33,20 +28,17 @@ h2{font-size:clamp(27px,3.2vw,38px);letter-spacing:-.035em;line-height:1.2}
 .portrait video{aspect-ratio:9/16}
 .wide{grid-template-columns:repeat(2,1fr)}
 figcaption{font-size:17px;font-weight:600;margin-top:12px}
-.single{max-width:850px;margin:28px auto 0}
+.single{max-width:1000px;margin:26px auto 0}
 footer{padding:22px 0 36px;background:#f5f8fc}
 @media(max-width:700px){
 header{padding:22px 12px 0}
 h1{font-size:clamp(23px,5.6vw,29px)}
 .authors{font-size:16px;margin:10px auto 16px}
-#mechanism .chapters{grid-template-columns:repeat(3,1fr)}
 #field{padding-top:34px}
-#field .feature{margin-top:18px}
+#field .feature,.single{margin-top:18px}
 h3{margin-top:36px;font-size:21px}
 nav{gap:6px}nav a{padding:9px 12px;font-size:14px}
 p{font-size:16px}
-.chapters{display:grid;grid-template-columns:repeat(5,1fr)}
-.chapters button{font-size:12px;padding:7px 2px;display:flex;flex-direction:column;align-items:center;text-align:center}
 section{padding:38px 0}.gallery{grid-template-columns:1fr;gap:24px}
 .portrait{max-width:340px;margin-inline:auto}
 figcaption{font-size:16px}
@@ -57,16 +49,14 @@ figcaption{font-size:16px}
 .start[hidden]{display:none}
 .start svg{width:46px;height:46px;border:1px solid #ffffffab;padding:10px;background:#0b1b31cc;border-radius:50%}
 .start:hover svg{background:#1554c3}
-.single{max-width:1000px}
 @media(max-width:700px){
-#perception .chapters{grid-template-columns:repeat(3,1fr)}
 .start{padding:9px}.start svg{width:34px;height:34px;padding:7px}
 }
 
-#simulation .start{align-items:center;justify-content:center}
-#simulation .start svg{width:56px;height:56px}
+.movie .start{align-items:center;justify-content:center}
+.movie .start svg{width:56px;height:56px}
 @media(max-width:700px){
-#simulation .start svg{width:34px;height:34px}
+.movie .start svg{width:34px;height:34px}
 }
 
 .focus{display:none}
@@ -79,19 +69,10 @@ figcaption{font-size:16px}
   #simulation [data-view]:not([data-view=both]) .start{align-items:flex-start;justify-content:flex-end;padding-top:17%}
 }
 
-#mechanism .outcome{font-weight:550;color:#163752;max-width:770px;min-height:3.2em}
-#mechanism .start{align-items:flex-end;justify-content:flex-end}
-#mechanism .start svg{width:56px;height:56px}
-#mechanism details{margin:16px auto 0;max-width:740px}
-#mechanism summary{font-size:15px;font-weight:600;color:var(--blue);cursor:pointer}
-#mechanism details p{text-align:left;font-size:15px}
 @media(max-width:700px){
-  #mechanism .start svg{width:34px;height:34px}
-  #mechanism .outcome{min-height:5em}
   nav{gap:4px;flex-wrap:wrap}
   nav a{padding:9px 7px;font-size:13px}
 }
 @media(max-width:365px){
   nav{display:grid;grid-template-columns:1fr 1fr}
-  #mechanism .chapters button{font-size:11px}
 }

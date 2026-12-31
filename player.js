@@ -1,20 +1,4 @@
 function play(video){video.play().catch(()=>{});}
-document.querySelectorAll('.movie').forEach(section=>{
-  const video=section.querySelector('video');
-  const buttons=[...section.querySelectorAll('[data-time]')];
-  if(!buttons.length)return;
-  buttons.forEach(b=>b.onclick=()=>{
-    video.currentTime=Number(b.dataset.time);
-    play(video);
-  });
-  const outcome=section.parentElement.querySelector(".outcome");
-  video.ontimeupdate=()=>{
-    const current=buttons.filter(b=>Number(b.dataset.time)<=video.currentTime).pop();
-    if(outcome && current && outcome.textContent!==current.dataset.outcome) outcome.textContent=current.dataset.outcome;
-    buttons.forEach(b=>b===current?b.setAttribute('aria-current','true'):b.removeAttribute('aria-current'));
-  };
-  video.ontimeupdate();
-});
 const players=[...document.querySelectorAll('video')];
 const opening=document.getElementById('opening');
 const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)');
