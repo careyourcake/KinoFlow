@@ -103,3 +103,11 @@ figcaption{font-size:16px}
   nav{display:grid;grid-template-columns:1fr 1fr}
   #mechanism .chapters button{font-size:11px}
 }
+
+.opening .chapters{margin-top:9px;display:grid;grid-template-columns:1fr 2fr 2fr}
+.opening .chapters button{display:flex;flex-direction:row;justify-content:center;align-items:center;gap:9px;padding:10px 0}
+.opening .chapters time{font-size:.9em}
+@media(max-width:650px){
+  .opening .chapters{grid-template-columns:1fr 2fr 1.2fr}
+  .opening .chapters button{flex-direction:column;gap:2px;padding:6px 0}
+}
